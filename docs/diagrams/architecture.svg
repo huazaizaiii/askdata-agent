@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 439" width="1000" height="439" role="img" aria-labelledby="name desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">ASKDATA · 系统架构  /  谁决定查什么，谁负责执行？</title><desc id="desc">网页和命令行复用 Service。Harness 向决策器请求一个动作，校验后执行工具。查询工作流只读 SQLite，终止工具生成报告或澄清。</desc>
+<defs>
+<marker id="std" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#57718E"/></marker>
+<marker id="sub" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#087669"/></marker>
+<marker id="warn" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#A14612"/></marker>
+</defs>
+<rect x="1" y="1" width="998" height="437" rx="18" fill="#F6F9FD" stroke="#D3DFEC" stroke-width="1.5"/>
+<path d="M0 18Q0 0 18 0H982Q1000 0 1000 18V72H0Z" fill="#0B3942"/>
+<path d="M610 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.08"/>
+<path d="M623 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.10"/>
+<path d="M636 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.12"/>
+<path d="M649 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.15"/>
+<path d="M662 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.17"/>
+<path d="M675 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.19"/>
+<path d="M688 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.21"/>
+<path d="M701 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.23"/>
+<path d="M714 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.26"/>
+<rect x="24" y="15" width="42" height="42" rx="11" fill="#CBFAE7" stroke="none" stroke-width="1.5"/>
+<path transform="translate(32 23) scale(1.083)" d="M3 3v18h18M7 16v-3m5 3V9m5 7V5" fill="none" stroke="#0B3942" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="82" y="45" text-anchor="start" fill="#FFFFFF" font-size="25" font-weight="700" letter-spacing="0">系统架构  /  谁决定查什么，谁负责执行？</text>
+<text x="972" y="43" text-anchor="end" fill="#CBFAE7" font-size="16" font-weight="700" letter-spacing="1.4">ASKDATA   /   01</text>
+<g>
+<rect x="24" y="98" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
+<rect x="42" y="114" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
+<path transform="translate(48 120) scale(0.917)" d="M2 5h20v14H2z M2 9h20 M5 7h.2 M8 7h.2 M6 13l2 2-2 2 M11 17h5" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="87" y="139" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">网页与命令行</text>
+<text x="42" y="173" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">FastAPI 或 Python CLI</text>
+<text x="42" y="197" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">Service 校验追问上下文</text>
+</g>
+<g>
+<rect x="364" y="98" width="272" height="118" rx="14" fill="#087669" stroke="#087669" stroke-width="1.5"/>
+<rect x="382" y="114" width="34" height="34" rx="9" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
+<path transform="translate(388 120) scale(0.917)" d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="427" y="139" text-anchor="start" fill="white" font-size="21" font-weight="700" letter-spacing="0">Harness</text>
+<text x="382" y="173" text-anchor="start" fill="white" font-size="17" font-weight="500" letter-spacing="0">管理状态、调用预算与权限</text>
+<text x="382" y="197" text-anchor="start" fill="white" font-size="17" font-weight="500" letter-spacing="0">逐轮记录观察和证据编号</text>
+</g>
+<g>
+<rect x="704" y="98" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
+<rect x="722" y="114" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
+<path transform="translate(728 120) scale(0.917)" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z M4 2v4M2 4h4M20 18v4m-2-2h4" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="767" y="139" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">决策器</text>
+<text x="722" y="173" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">离线规则或 OpenAI</text>
+<text x="722" y="197" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">根据观察选择下一个动作</text>
+</g>
+<path d="M297 157h64" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="329" y="142" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">请求</text>
+<path d="M637 142h64" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<path d="M703 175H639" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="670" y="128" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">观察</text>
+<text x="670" y="199" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">动作</text>
+<path d="M500 217V290" fill="none" stroke="#087669" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#sub)"/>
+<text x="571" y="259" text-anchor="middle" fill="#087669" font-size="15" font-weight="600" letter-spacing="0">校验参数与去重</text>
+<g>
+<rect x="24" y="293" width="272" height="118" rx="14" fill="#E5F6F2" stroke="#97CFBF" stroke-width="1.5"/>
+<rect x="42" y="309" width="34" height="34" rx="9" fill="white" stroke="none" stroke-width="1.5"/>
+<path transform="translate(48 315) scale(0.917)" d="M4 3h11l5 5v13H4zM14 3v6h6M8 17v-3m4 3v-6m4 6v-4" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="87" y="334" text-anchor="start" fill="#0B3942" font-size="21" font-weight="700" letter-spacing="0">返回结果</text>
+<text x="42" y="368" text-anchor="start" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">finish  核对证据并出报告</text>
+<text x="42" y="392" text-anchor="start" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">clarify  请求补充条件</text>
+</g>
+<g>
+<rect x="364" y="293" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
+<rect x="382" y="309" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
+<path transform="translate(388 315) scale(0.917)" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17.5h7m-3.5-3.5v7" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="427" y="334" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">零售工具注册表</text>
+<text x="382" y="368" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">目录查询、指标查询与拆解</text>
+<text x="382" y="392" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">报告生成和澄清共 5 个工具</text>
+</g>
+<g>
+<rect x="704" y="293" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
+<rect x="722" y="309" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
+<path transform="translate(728 315) scale(0.917)" d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0 M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="767" y="334" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">查询工作流</text>
+<text x="722" y="368" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">指标目录 → 参数化 SQL</text>
+<text x="722" y="392" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">SQLite 只读事务</text>
+</g>
+<path d="M363 352H299" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="330" y="337" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">终止</text>
+<path d="M637 337h64" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<path d="M703 373H639" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="670" y="323" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">查询</text>
+<text x="670" y="397" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">证据</text>
+<path d="M407 292V219" fill="none" stroke="#087669" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#sub)"/>
+<text x="333" y="258" text-anchor="middle" fill="#087669" font-size="15" font-weight="600" letter-spacing="0">观察或可修正错误</text>
+</svg>
