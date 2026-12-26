@@ -45,3 +45,32 @@ def test_ranked_rows_and_all_channel_totals(offline):
     assert report["summary"]["total"] == 57264.46
     assert report["summary"]["previous"] == 54994.78
     assert report["summary"]["delta"] == 4.13
+
+
+@pytest.mark.parametrize("word", ["全部", "所有"])
+@pytest.mark.parametrize(
+    "area, region, delta",
+    [("", "华东", 4.13), ("华东", "华东", 4.13), ("全国", None, -3.18)],
+)
+def test_expand_channels(offline, word, area, region, delta):
+    first = asyncio.run(offline.ask(Ask(question="近7天华东各渠道销售额前3，环比")))
+    follow = Ask(question=f"那{area}{word}渠道呢", previous=first["plan"])
+    report = asyncio.run(offline.ask(follow))
+    assert report["plan"] == {**first["plan"], "region": region, "top": None}
+    assert len(report["rows"]) == 5
+    assert report["summary"]["delta"] == delta
+
+
+@pytest.mark.parametrize("ranks", ["前3和前5", "前五和TOP3"])
+def test_conflicting_ranks_require_clarification(offline, ranks):
+    report = asyncio.run(offline.ask(Ask(question=f"近7天华东各渠道销售额{ranks}")))
+    assert report["status"] == "clarification"
+
+
+def test_expand_channel_preserves_category_and_explicit_rank(offline):
+    first = asyncio.run(offline.ask(Ask(question="近7天华东京东数码销售额")))
+    follow = Ask(question="那所有渠道前三呢", previous=first["plan"])
+    report = asyncio.run(offline.ask(follow))
+    assert report["plan"] == {
+        **first["plan"], "channel": None, "group": "channel", "top": 3
+    }

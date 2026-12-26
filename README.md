@@ -1,8 +1,14 @@
-# AskData Agent
+# AskData Agent · 可追溯的零售问数助手
 
 用中文查询零售指标，沿着数据变化追问。每份报告都可以展开查看**查询计划、实际 SQL、分组证据和逐轮工具调用**。
 
-[快速启动](#快速启动) · [逐轮源码解析](docs/architecture-nodes.md) · [API 与部署](docs/operations.md) · [测试用例](tests/test_reports.py) · [全部文档](docs/README.md)
+[快速启动](#快速启动) · [系统架构](#系统架构) · [测试与评测](#测试与评测) · [逐轮源码解析](docs/architecture-nodes.md) · [API 与部署](docs/operations.md) · [测试用例](tests/test_reports.py) · [全部文档](docs/README.md)
+
+## 核心功能与示例
+
+- **中文问数**。按时间、地区、渠道或品类统计 6 个零售指标，支持排名、趋势和等长窗口环比。
+- **连续追问**。先查“近 7 天华东各渠道销售额前 3，环比”，再问“那所有渠道呢”。系统展开华东全部渠道，保留日期和对比条件。若同时要求前 3 和前 5，离线策略会请用户明确数量。
+- **变化拆解**。先看整体增减，再按分组计算贡献，按观察结果选择下一次查询。
 
 **同一句“分析近 7 天销售额变化原因”，换一个地区，Agent 会查什么？**
 
@@ -45,7 +51,9 @@ make ask Q='近 7 天华东各渠道销售额前 3，环比'
 
 在页面追问“改为按品类看”，观察查询计划怎样继承日期和地区。想核对排名与总额的区别，可以对照 [SQL 与原表复算示例](docs/source-analysis.md)。
 
-## 一次分析如何执行
+## 系统架构
+
+Python 3.12 与 FastAPI 提供 HTTP 接口，Pydantic 校验计划和工具参数，SQLite 执行聚合查询。网页和 CLI 复用同一套运行逻辑。
 
 ```mermaid
 flowchart TD
@@ -66,12 +74,24 @@ flowchart TD
     V --> X["clarify 请求补充条件"]
 ```
 
+### 关键设计
+
 - **决策和执行分离。** [Harness](src/askdata/harness/loop.py) 管理状态、工具权限、重复调用、错误和时间预算。[离线策略](src/askdata/agents/offline.py) 与 [OpenAI 适配器](src/askdata/agents/openai.py) 共用同一套工具。
 - **通过受限计划查数。** [Plan](src/askdata/semantic/catalog.py) 限定指标、时间、维度与排名。[编译器](src/askdata/semantic/compiler.py) 从目录选择表达式，绑定日期、租户及筛选值。模型没有任意 SQL 执行工具。
 - **保留可以复算的结果。** [指标查询](src/askdata/workflows/query.py) 对全部匹配订单单独计算汇总。[贡献分析](src/askdata/workflows/contribution.py) 对齐两期分组，核对分组变化之和与总变化。[finish](src/askdata/tools/retail.py#L66) 根据已有证据编号拼装数字摘要。
 - **控制模型输入。** 指标观察最多回传前 10 行。完整聚合行和 SQL 保留在应用端，供页面查看。一次运行默认最多 9 轮、60 秒，单工具等待 4 秒。
 
-## 运行模式
+## API 与配置
+
+本地启动后可以直接发起查询。用响应中的 `plan` 作为下一次请求的 `previous` 即可追问。收到澄清请求时，用 `pending` 传入原问题。
+
+```bash
+curl -s http://127.0.0.1:47321/api/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"近7天华东各渠道销售额前3，环比"}'
+```
+
+`GET /api/catalog` 返回指标口径和数据范围，`GET /healthz` 查看模式与版本。完整接口见 [OpenAPI](http://127.0.0.1:47321/openapi.json)。
 
 | `PLANNER` | 如何决策 | 适用场景 |
 |---|---|---|
@@ -92,10 +112,10 @@ flowchart TD
 | [tests](tests) / [evals](evals) | 数据与协议测试、报告回归、中文解析评测 |
 | [docs](docs) | 架构图、源码节点、接口手册和演示截图 |
 
-## 测试与能力边界
+## 测试与评测
 
 ```bash
-make test       # 22 个用例，含模拟模型协议、租户隔离、证据核验及完整报告
+make test       # 31 个用例，含模拟模型协议、租户隔离、证据核验及完整报告
 make eval       # 26 条固定日期中文问句，检查计划字段或拒绝行为
 make verify     # 依次执行两组检查
 ```
@@ -104,6 +124,14 @@ make verify     # 依次执行两组检查
 
 仓库提供 [GitHub Actions 模板](ci/github-actions.yml.example)，默认未启用。要在推送和拉取请求时自动检查，可将模板复制到 `.github/workflows/ci.yml`，使用有工作流写入权限的账号提交。
 
+## 使用边界
+
 - 支持销售额、订单量、支付人数、客单价、退款金额和退款率。每次指标查询使用一个指标、一个分组，每种分类维度至多一个筛选值。
 - 环比取紧邻的等长窗口。排名只截取展示行，普通分组查询的环比基于总量。贡献拆解支持销售额、订单量和退款金额，分组增减无法单独证明因果关系。
 - 这是固定演示租户的单机项目。页面内存最多保留 20 份报告。没有用户登录和生产级数据权限。一次工作流内共用只读事务，多次工具调用分别打开事务。接入真实数据前应先处理授权、调试字段可见性与数据版本一致性。
+
+## 参与开发
+
+先读[架构与设计依据](docs/architecture.md)。新增指标时同步更新目录、编译规则和固定快照测试。调整追问逻辑时，附带首问、追问与预期计划。提交前运行 `make verify`，请勿提交密钥、数据库或真实订单。
+
+后续可扩展多轮问句评测和跨工具的一致性快照。仓库暂未指定开源许可证。

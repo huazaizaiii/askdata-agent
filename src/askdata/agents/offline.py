@@ -82,23 +82,11 @@ def parse(question: str, context: dict) -> tuple[Plan, bool]:
         if groups
         else (prev.group if prev and not re.search("合计|汇总|总计", q) else "total")
     )
-    filters = {k: None for k in VALUES}
-    if prev and not re.search("全部|所有", q):
-        filters.update(prev.filters())
-    if "全国" in q:
-        filters["region"] = None
-    for key, options in VALUES.items():
-        chosen = [v for v in options if v in q]
-        if len(chosen) > 1:
-            raise Rejected("同一维度只支持一个筛选值。")
-        if chosen:
-            filters[key] = chosen[0]
+    expand = bool(re.search("全部|所有", q))
+    filters = resolve_filters(q, prev, group if expand else None)
     start, end = period(q, date.fromisoformat(context["coverage"]["end"]), prev)
-    top = prev.top if prev and group in VALUES and "全部" not in q else None
-    if m := TOP.search(q):
-        top = int(m[1]) if m[1].isdigit() else "零一二三四五六七八九十".index(m[1])
-    elif re.search("最高|最多|第一", q):
-        top = 1
+    inherited = prev.top if prev and group in VALUES and not expand else None
+    top = resolve_top(q, inherited)
     diagnose = bool(re.search(DIAGNOSE, q))
     if diagnose and ((group in filters and filters[group]) or all(filters.values())):
         raise Rejected("请选择一个没有作为筛选条件的拆解维度。")
@@ -163,3 +151,35 @@ class Offline:
             "finish",
             {"primary": root["ref"], "supporting": [t.observation["ref"] for t in turns[1:]]},
         )
+
+
+def resolve_filters(q: str, prev: Plan | None, expanded: str | None) -> dict:
+    """Widen only the requested dimension, keeping unrelated constraints."""
+    filters = {key: None for key in VALUES}
+    if prev:
+        filters.update(prev.filters())
+    if expanded in VALUES:
+        filters[expanded] = None
+    elif expanded == "total":
+        filters = dict.fromkeys(VALUES)
+    if "全国" in q:
+        filters["region"] = None
+    for key, options in VALUES.items():
+        chosen = [v for v in options if v in q]
+        if len(chosen) > 1:
+            raise Rejected("同一维度只支持一个筛选值。")
+        if chosen:
+            filters[key] = chosen[0]
+    return filters
+
+
+def resolve_top(q: str, inherited: int | None) -> int | None:
+    ranks = {
+        int(token) if token.isdigit() else "零一二三四五六七八九十".index(token)
+        for token in TOP.findall(q)
+    }
+    if len(ranks) > 1:
+        raise Rejected("请指定唯一的排名数量。")
+    if ranks:
+        return ranks.pop()
+    return 1 if re.search("最高|最多|第一", q) else inherited

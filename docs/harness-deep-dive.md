@@ -110,9 +110,9 @@ for index in range(1, budget.turns + 1):
 
 ### 2.4 谁决定下一步
 
-**离线策略。** [period L29–56](../src/askdata/agents/offline.py#L29) 处理绝对日期、相对天数及自然周月，默认近 30 天。 [parse L59–116](../src/askdata/agents/offline.py#L59) 清洗问句、拒绝无法解释的剩余词，识别指标别名、分组、过滤、排名和比较意图。只有识别到追问时才继承旧 Plan。“近 7 天销售额变化”通常按日看趋势，加上“原因”会进入诊断。
+**离线策略。** [period L29–56](../src/askdata/agents/offline.py#L29) 处理绝对日期、相对天数及自然周月，默认近 30 天。 [parse L59–104](../src/askdata/agents/offline.py#L59) 清洗问句、拒绝无法解释的剩余词，识别指标别名、分组、过滤、排名和比较意图。只有识别到追问时才继承旧 Plan。“近 7 天销售额变化”通常按日看趋势，加上“原因”会进入诊断。
 
-[Offline.decide L119–165](../src/askdata/agents/offline.py#L119) 每轮重新解析原问句，结合 history 作决定。
+[Offline.decide L107–153](../src/askdata/agents/offline.py#L107) 每轮重新解析原问句，结合 history 作决定。
 
 - 无法解析或上轮工具报错，调用 clarify。
 - 第一次有效决策调用 query_metric。诊断先把组别改为 total，保留原计划中的目标拆解维度供下一轮使用。
@@ -210,7 +210,7 @@ GROUP BY 1 ORDER BY value DESC, label ASC LIMIT ?
 
 ### 复现实验与验证范围
 
-运行 `make verify`，本次 19 个 tests 用例和 26 个 evals 用例均通过。具体覆盖范围如下。
+运行 `make verify`，本次 31 个 tests 用例和 26 个 evals 用例均通过。具体覆盖范围如下。
 
 - [数据计算](../tests/test_data.py) 涵盖总量重算、去重、零值、租户隔离、只读连接和参数限制。[HTTP 测试](../tests/test_api.py) 覆盖请求校验、澄清和追问。
 - [模拟模型测试](../tests/test_loop.py#L39) 用 MockTransport 依次返回查目录、非法日期、修正查询、地区拆解、结束。检查 call_id、工具 schema 和观察内容。[循环测试](../tests/test_loop.py#L115) 还覆盖伪造证据、重复工具、预算、并发隔离及观察截断。

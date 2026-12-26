@@ -311,9 +311,9 @@ async def _loop(self, state: State) -> dict:
 1. [period](../src/askdata/agents/offline.py#L29) 处理绝对日期、近 N 天、自然周月。没有日期时优先沿用有效追问的时间窗，否则默认近 30 天。
 2. [parse](../src/askdata/agents/offline.py#L59) 去掉空格和部分标点，检查词表之外的残留内容，按别名识别指标。匹配“那”“改”“呢”等追问特征后才继承旧计划。
 3. [分组、筛选与排名](../src/askdata/agents/offline.py#L72) 分别解析。“华东地区”会被识别为地区筛选。“销售额变化”默认按日，“销售额变化原因”触发诊断并打开环比。
-4. [decide](../src/askdata/agents/offline.py#L119) 在补充内容恰好命中指标别名时合并待澄清原句。解析不通过时返回 `clarify`。诊断首轮强制查 `total`，原先指定的拆解维度在下一轮重新解析得到。
+4. [decide](../src/askdata/agents/offline.py#L107) 在补充内容恰好命中指标别名时合并待澄清原句。解析不通过时返回 `clarify`。诊断首轮强制查 `total`，原先指定的拆解维度在下一轮重新解析得到。
 
-[agents/offline.py L145–155](../src/askdata/agents/offline.py#L145)
+[agents/offline.py L133–143](../src/askdata/agents/offline.py#L133)
 
 ```python
 options = [d for d in ("channel", "region", "category") if d not in plan.filters()]
@@ -331,7 +331,7 @@ if (
 
 有两期数值且不同才拆解。用户指定了可用维度就用它，否则按渠道、地区、品类的次序选择第一个未筛选维度。销售额诊断还有一次条件下钻。
 
-[agents/offline.py L156–161](../src/askdata/agents/offline.py#L156)
+[agents/offline.py L144–149](../src/askdata/agents/offline.py#L144)
 
 ```python
 if turns[-1].call.name == "contribution" and plan.metric == "revenue":
@@ -748,8 +748,8 @@ PLANNER=offline DB_PATH=data/demo.sqlite make ask Q='分析近7天华东销售�
 
 **排查顺序**取决于症状。
 
-1. **查错范围**。在 [offline.py L115](../src/askdata/agents/offline.py#L115) 对照 question、previous 和 plan。复现“所有渠道”和“全部渠道”差异时，先检查筛选继承与排名继承的两个条件，详见[追问对照实验](source-analysis.md)。
-2. **执行了意外工具**。在 [loop.py L69](../src/askdata/harness/loop.py#L69) 检查 call.name 和 call.arguments，核对 [offline.py L158](../src/askdata/agents/offline.py#L158) 的 lead 或 [openai.py L63](../src/askdata/agents/openai.py#L63) 的 chosen。
+1. **查错范围**。在 [offline.py L103](../src/askdata/agents/offline.py#L103) 对照 question、previous 和 plan。“所有渠道”和“全部渠道”均保留地区并清除原排名，详见[追问对照实验](source-analysis.md)。
+2. **执行了意外工具**。在 [loop.py L69](../src/askdata/harness/loop.py#L69) 检查 call.name 和 call.arguments，核对 [offline.py L146](../src/askdata/agents/offline.py#L146) 的 lead 或 [openai.py L63](../src/askdata/agents/openai.py#L63) 的 chosen。
 3. **金额不符合预期**。在 [query.py L48](../src/askdata/workflows/query.py#L48) 查看 stmt，在 [contribution.py L33](../src/askdata/workflows/contribution.py#L33) 查看 items 与 net。先确认统计范围，再核对聚合表达式。
 4. **结果丢失或引用错位**。在 [loop.py L108](../src/askdata/harness/loop.py#L108) 核查 ref，在 [retail.py L86](../src/askdata/tools/retail.py#L86) 核查 refs、primary 与 notes，最后对照 [app.js L106](../public/app.js#L106) 的展示分支。
 

@@ -2,7 +2,7 @@
 
 [项目首页](../README.md) · [架构图](architecture.md) · [Harness 详细设计](harness-deep-dive.md) · [运行手册](operations.md)
 
-先读 [Harness._loop](../src/askdata/harness/loop.py#L51) 了解一次问数怎么推进，再读 [Offline.decide](../src/askdata/agents/offline.py#L119) 看系统为什么选择下一步，最后读 [query](../src/askdata/workflows/query.py#L40) 核对页面上的数字。排查结果异常时，先看返回的 `plan`，再对照 `statements` 和 `summary`，有助于区分理解偏差与计算偏差。
+先读 [Harness._loop](../src/askdata/harness/loop.py#L51) 了解一次问数怎么推进，再读 [Offline.decide](../src/askdata/agents/offline.py#L107) 看系统为什么选择下一步，最后读 [query](../src/askdata/workflows/query.py#L40) 核对页面上的数字。排查结果异常时，先看返回的 `plan`，再对照 `statements` 和 `summary`，有助于区分理解偏差与计算偏差。
 
 下文使用离线模式和本地 `data/demo.sqlite`。其中 `demo` 租户有 45,985 条合成订单，覆盖 2025-09-30 至 2026-12-23。示例中的“近 7 天”为 2026-12-17 至 12-23，上期为 12-10 至 12-16。更换快照可能改变日期、金额和决策路径。
 
@@ -68,13 +68,13 @@ GROUP BY 1 ORDER BY value DESC, label ASC LIMIT ?
 
 ## 3. 加上“变化原因”后，多出来的查询从哪里来？
 
-把问句换成“分析近7天华东销售额变化原因”。[parse](../src/askdata/agents/offline.py#L102) 识别诊断意图并开启对比。[Offline.decide](../src/askdata/agents/offline.py#L134) 先发起汇总查询，再根据观察选择下一步。
+把问句换成“分析近7天华东销售额变化原因”。[parse](../src/askdata/agents/offline.py#L90) 识别诊断意图并开启对比。[Offline.decide](../src/askdata/agents/offline.py#L122) 先发起汇总查询，再根据观察选择下一步。
 
 | 轮次 | 调用与源码 | 实际结果 | 对下一轮的影响 |
 |---|---|---|---|
 | 1 | [query_metric](../src/askdata/tools/retail.py#L36) | E1，华东销售额从 54,994.78 增至 57,264.46 元 | 两期都有值且不相等，默认选择未筛选的渠道维度 |
 | 2 | [contribution](../src/askdata/workflows/contribution.py#L7) | E2，小程序增加 6,724.27 元，整体增加 2,269.68 元 | 增长时按增额降序。首组两期都有非零销售额，进入订单量下钻 |
-| 3 | [query_metric](../src/askdata/agents/offline.py#L156) | E3，华东小程序由 36 单增至 62 单 | 复制 E1 的计划，保留华东和两期窗口，增加小程序筛选，指标切到订单量 |
+| 3 | [query_metric](../src/askdata/agents/offline.py#L144) | E3，华东小程序由 36 单增至 62 单 | 复制 E1 的计划，保留华东和两期窗口，增加小程序筛选，指标切到订单量 |
 | 4 | [finish](../src/askdata/tools/retail.py#L66) | 主证据 E1，补充 E2、E3 | 核对编号、主证据类型及贡献来源，拼接各证据的摘要，不再查库 |
 
 **单个渠道的增额为什么超过整体？** 线下门店增加 112.87 元，天猫、抖音、京东合计减少 4,567.46 元。五组相抵后恰好增加 2,269.68 元。[贡献计算](../src/askdata/workflows/contribution.py#L23) 用两期标签的并集，单期缺失的组补零，再核对各组差值之和。小程序订单同步增加只能说明两项指标同时变化，无法据此判断营销活动的效果。
@@ -98,7 +98,7 @@ GROUP BY 1 ORDER BY value DESC, label ASC LIMIT ?
 
 返回时 [finish](../src/askdata/tools/retail.py#L86) 只向 `evidence` 放入选中的证据，但 `statements` 遍历全部已存证据。把报告给不同角色使用时，需要分别考虑 SQL、绑定参数和轨迹的可见范围。
 
-## 4. 离线追问的三个可复现边界
+## 4. 离线追问如何继承条件
 
 以下每条追问都从同一个首问“近7天华东各渠道销售额前3，环比”出发，分别传入它的 `plan`。这能排除前一次追问覆盖上下文的影响。
 
@@ -106,14 +106,17 @@ GROUP BY 1 ORDER BY value DESC, label ASC LIMIT ?
 |---|---|---|---:|---:|---:|
 | 改为按品类看 | 华东 | 品类 | 3 | 3 | +4.13% |
 | 那按天看呢 | 华东 | 日期 | 无 | 7 | +4.13% |
-| 那华东所有渠道呢 | 华东 | 渠道 | 3 | 3 | +4.13% |
+| 那华东所有渠道呢 | 华东 | 渠道 | 无 | 5 | +4.13% |
 | 那华东全部渠道呢 | 华东 | 渠道 | 无 | 5 | +4.13% |
-| 那所有渠道呢 | 全国 | 渠道 | 3 | 3 | −3.18% |
-| 那全部渠道呢 | 全国 | 渠道 | 无 | 5 | −3.18% |
+| 那所有渠道呢 | 华东 | 渠道 | 无 | 5 | +4.13% |
+| 那全部渠道呢 | 华东 | 渠道 | 无 | 5 | +4.13% |
+| 那全国所有渠道呢 | 全国 | 渠道 | 无 | 5 | −3.18% |
 
-1. **“所有”和“全部”对排名的处理不一致。** [offline.py 第 97 行](../src/askdata/agents/offline.py#L97) 仅在出现“全部”或切出分类维度等情况下停止继承旧排名。“所有”仍沿用前 3。建议先统一两个词的排名规则，并用成对问句验证。
-2. **扩大渠道范围可能同时清空地区。** [第 85–95 行](../src/askdata/agents/offline.py#L85) 遇到“全部”或“所有”就跳过所有旧筛选，再填入本句明确写出的条件。因此省略“华东”会让增长变成下降。建议按维度清除筛选，明确“全国”只清除地区。含义不明时可先澄清。
-3. **同句出现两个排名值时只取第一个。** 独立问“近7天华东各渠道销售额前3和前5”会返回 3 行。交换顺序后返回 5 行。[第 62 行](../src/askdata/agents/offline.py#L62) 检查剩余词时移除了所有排名片段，[第 98 行](../src/askdata/agents/offline.py#L98) 却只读取第一次匹配。建议遇到多个不同排名值时请求澄清。
+[离线解析器](../src/askdata/agents/offline.py) 在生成查询计划前先处理追问。
+
+1. “所有”和“全部”都会取消继承的排名。本句明确指定的排名优先。
+2. 展开某一分类维度只清除该维度的筛选。例如“所有渠道”会保留华东和已有品类。“全国”则清除地区限制。
+3. “前3和前5”给出不同数量，系统会请求澄清。重复同一数量（如“前三”和“前3”）不会产生歧义。
 
 这三处都发生在生成 Plan 的阶段。SQL 会忠实执行已生成的条件，工具参数校验和金额核对都无法发现这类理解偏差。
 
@@ -130,7 +133,7 @@ async def main():
     async with runtime() as service:
         first = await service.ask(Ask(question="近7天华东各渠道销售额前3，环比"))
         for q in ("改为按品类看", "那按天看呢", "那华东所有渠道呢",
-                  "那华东全部渠道呢", "那所有渠道呢", "那全部渠道呢"):
+                  "那华东全部渠道呢", "那所有渠道呢", "那全部渠道呢", "那全国所有渠道呢"):
             reply = await service.ask(Ask(question=q, previous=first["plan"]))
             p = reply["plan"]
             print(q, p["region"], p["group"], p["top"],
@@ -150,4 +153,4 @@ PY
 | 查询中途停止 | [Budget](../src/askdata/harness/loop.py#L12) · [错误处理](../src/askdata/harness/loop.py#L86) · [SQLite 截止时间](../src/askdata/warehouse/sqlite.py#L22) | 最多 9 轮含终止轮，全程 60 秒，工具等待 4 秒，SQLite 进度回调约 2 秒。第 3 次可恢复错误终止 |
 | 更换持续更新的数据库 | [Warehouse.snapshot](../src/askdata/warehouse/sqlite.py#L22) · [贡献核对](../src/askdata/workflows/contribution.py#L33) | 当前事务只覆盖一次工作流。多次工具调用各开快照，日期范围在启动时缓存。接入动态数据时需明确版本及刷新策略 |
 
-**验证范围。** 本次 `make verify` 通过 19 个测试和 26 条离线问句评测。另用进程内 HTTP 请求、Service 调用和只读 SQL 核对上述样例。[问句评测](../evals/test_questions.py#L10) 只检查单次解析的部分字段或拒绝行为。[API 测试](../tests/test_api.py#L44) 已覆盖部分追问，建议优先补上第 4 节的成对输入、行数与地区断言。[OpenAI 测试](../tests/test_loop.py#L39) 使用模拟 HTTP 响应，本次未调用真实模型，也未做浏览器或容器端到端验证。
+**验证范围。** [固定快照测试](../tests/test_reports.py) 验证追问后的地区、排名、行数和环比。[问句评测](../evals/test_questions.py#L10) 检查单次解析的部分字段或拒绝行为。[OpenAI 测试](../tests/test_loop.py#L39) 使用模拟 HTTP 响应。
