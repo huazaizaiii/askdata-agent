@@ -4,9 +4,9 @@
 
 ## 目录与依赖方向
 
-![AskData 组件及调用关系](diagrams/architecture.svg)
+![浏览器和命令行共用运行循环。决策器、工具和只读数据层分别负责选择、执行和查询。](diagrams/architecture.svg)
 
-仓库使用 [Python Packaging User Guide 描述的 src 布局](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)。应用代码位于 `src/askdata`，`tests` 运行行为测试，`evals` 单独维护中文问句。部署单元是一个进程，图中的模块没有独立网络端口。
+仓库使用 [Python Packaging User Guide 描述的 src 布局](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)。应用代码位于 `src/askdata`，`tests` 运行行为测试，`evals` 单独维护中文问句。部署单元是一个进程，应用内部模块通过函数调用协作。启用 OpenAI 后，决策适配器通过 HTTP 请求外部 Responses API。
 
 | 改动目标 | 应修改的模块 | 需要保留的边界 |
 |---|---|---|
@@ -18,6 +18,10 @@
 **部署边界。** [API](../src/askdata/api.py) 从仓库根目录读取 `public/`，默认演示库也在根目录下。现有 Makefile 和 Dockerfile 配套使用这套目录。若将来发布可独立安装的 wheel，需要打包页面资源、单独配置可写数据目录，并在仓库外验证安装结果。
 
 ## 决策循环与查询工作流的边界
+
+[完整执行流程](diagrams/flow.svg) · [一次离线问数的四轮调用](diagrams/example.svg) · [逐轮源码解析](architecture-nodes.md)
+
+[Harness.run](../src/askdata/harness/loop.py) 为每次请求创建独立的 State。历史记录用于决策，证据字典用于核对引用，trace 记录各轮参数、耗时和状态。工具返回非终止结果时，观察上限为 6,000 字节。循环最多容许两次可修正错误，第三次会停止。整次运行另有 9 轮、60 秒和 48,000 token 的默认预算。
 
 v1 的模型只负责翻译一份计划。v2 把单次查询收进 `query_metric`，并把下一步决策交还给模型。模型可以先查看目录、直接问数、基于观察拆解、纠正参数、继续查询、请求澄清或选择结束。每一次选择都要经过 Harness 的授权和预算检查。离线适配器用确定性规则实现相同接口，便于在没有密钥时检查工具和运行循环。
 

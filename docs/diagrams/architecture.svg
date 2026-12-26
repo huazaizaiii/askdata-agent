@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 439" width="1000" height="439" role="img" aria-labelledby="name desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
-<title id="name">ASKDATA · 系统架构  /  谁决定查什么，谁负责执行？</title><desc id="desc">网页和命令行复用 Service。Harness 向决策器请求一个动作，校验后执行工具。查询工作流只读 SQLite，终止工具生成报告或澄清。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 673" width="1000" height="673" role="img" aria-labelledby="name desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">ASKDATA · 系统架构  /  一次问数的组件边界</title><desc id="desc">浏览器经 FastAPI，命令行直接调用 Service。Harness 与决策器交互，维护状态并按权限分派工具。查询工作流通过语义层编译 SQL 并只读访问 SQLite，报告与澄清由终止工具输出。</desc>
 <defs>
 <marker id="std" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#57718E"/></marker>
 <marker id="sub" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#087669"/></marker>
 <marker id="warn" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#A14612"/></marker>
 </defs>
-<rect x="1" y="1" width="998" height="437" rx="18" fill="#F6F9FD" stroke="#D3DFEC" stroke-width="1.5"/>
+<rect x="1" y="1" width="998" height="671" rx="18" fill="#F6F9FD" stroke="#D3DFEC" stroke-width="1.5"/>
 <path d="M0 18Q0 0 18 0H982Q1000 0 1000 18V72H0Z" fill="#0B3942"/>
 <path d="M610 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.08"/>
 <path d="M623 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.10"/>
@@ -18,70 +18,94 @@
 <path d="M714 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.26"/>
 <rect x="24" y="15" width="42" height="42" rx="11" fill="#CBFAE7" stroke="none" stroke-width="1.5"/>
 <path transform="translate(32 23) scale(1.083)" d="M3 3v18h18M7 16v-3m5 3V9m5 7V5" fill="none" stroke="#0B3942" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
-<text x="82" y="45" text-anchor="start" fill="#FFFFFF" font-size="25" font-weight="700" letter-spacing="0">系统架构  /  谁决定查什么，谁负责执行？</text>
+<text x="82" y="45" text-anchor="start" fill="#FFFFFF" font-size="25" font-weight="700" letter-spacing="0">系统架构  /  一次问数的组件边界</text>
 <text x="972" y="43" text-anchor="end" fill="#CBFAE7" font-size="16" font-weight="700" letter-spacing="1.4">ASKDATA   /   01</text>
 <g>
-<rect x="24" y="98" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
-<rect x="42" y="114" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
-<path transform="translate(48 120) scale(0.917)" d="M2 5h20v14H2z M2 9h20 M5 7h.2 M8 7h.2 M6 13l2 2-2 2 M11 17h5" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
-<text x="87" y="139" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">网页与命令行</text>
-<text x="42" y="173" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">FastAPI 或 Python CLI</text>
-<text x="42" y="197" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">Service 校验追问上下文</text>
+<rect x="28.0" y="100.0" width="270" height="78" rx="12" fill="white" stroke="#C8D7E6" stroke-width="1.5"/>
+<text x="163" y="135" text-anchor="middle" fill="#152B45" font-size="20" font-weight="700" letter-spacing="0">浏览器 · public/</text>
+<text x="163" y="160" text-anchor="middle" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">提问、追问、图表与 CSV</text>
 </g>
 <g>
-<rect x="364" y="98" width="272" height="118" rx="14" fill="#087669" stroke="#087669" stroke-width="1.5"/>
-<rect x="382" y="114" width="34" height="34" rx="9" fill="#FFFFFF" stroke="none" stroke-width="1.5"/>
-<path transform="translate(388 120) scale(0.917)" d="M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
-<text x="427" y="139" text-anchor="start" fill="white" font-size="21" font-weight="700" letter-spacing="0">Harness</text>
-<text x="382" y="173" text-anchor="start" fill="white" font-size="17" font-weight="500" letter-spacing="0">管理状态、调用预算与权限</text>
-<text x="382" y="197" text-anchor="start" fill="white" font-size="17" font-weight="500" letter-spacing="0">逐轮记录观察和证据编号</text>
+<rect x="362.0" y="100.0" width="276" height="78" rx="12" fill="white" stroke="#C8D7E6" stroke-width="1.5"/>
+<text x="500" y="135" text-anchor="middle" fill="#152B45" font-size="20" font-weight="700" letter-spacing="0">FastAPI · /api/ask</text>
+<text x="500" y="160" text-anchor="middle" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">同源、请求体、并发与请求 ID</text>
 </g>
 <g>
-<rect x="704" y="98" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
-<rect x="722" y="114" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
-<path transform="translate(728 120) scale(0.917)" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z M4 2v4M2 4h4M20 18v4m-2-2h4" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
-<text x="767" y="139" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">决策器</text>
-<text x="722" y="173" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">离线规则或 OpenAI</text>
-<text x="722" y="197" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">根据观察选择下一个动作</text>
+<rect x="701.0" y="100.0" width="272" height="78" rx="12" fill="white" stroke="#C8D7E6" stroke-width="1.5"/>
+<text x="837" y="135" text-anchor="middle" fill="#152B45" font-size="20" font-weight="700" letter-spacing="0">命令行 · __main__</text>
+<text x="837" y="160" text-anchor="middle" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">直接调用服务，输出 JSON</text>
 </g>
-<path d="M297 157h64" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
-<text x="329" y="142" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">请求</text>
-<path d="M637 142h64" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
-<path d="M703 175H639" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
-<text x="670" y="128" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">观察</text>
-<text x="670" y="199" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">动作</text>
-<path d="M500 217V290" fill="none" stroke="#087669" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#sub)"/>
-<text x="571" y="259" text-anchor="middle" fill="#087669" font-size="15" font-weight="600" letter-spacing="0">校验参数与去重</text>
+<path d="M298 139H360" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="330" y="129" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">HTTP</text>
 <g>
-<rect x="24" y="293" width="272" height="118" rx="14" fill="#E5F6F2" stroke="#97CFBF" stroke-width="1.5"/>
-<rect x="42" y="309" width="34" height="34" rx="9" fill="white" stroke="none" stroke-width="1.5"/>
-<path transform="translate(48 315) scale(0.917)" d="M4 3h11l5 5v13H4zM14 3v6h6M8 17v-3m4 3v-6m4 6v-4" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
-<text x="87" y="334" text-anchor="start" fill="#0B3942" font-size="21" font-weight="700" letter-spacing="0">返回结果</text>
-<text x="42" y="368" text-anchor="start" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">finish  核对证据并出报告</text>
-<text x="42" y="392" text-anchor="start" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">clarify  请求补充条件</text>
+<rect x="362.0" y="228.0" width="276" height="78" rx="12" fill="#E5F6F2" stroke="#97CFBF" stroke-width="1.5"/>
+<text x="500" y="263" text-anchor="middle" fill="#0B3942" font-size="20" font-weight="700" letter-spacing="0">Service · runtime</text>
+<text x="500" y="288" text-anchor="middle" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">装配模式、工具和数据源</text>
 </g>
+<path d="M500 178V226" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<path d="M837 178V267H640" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="887" y="217" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">CLI</text>
 <g>
-<rect x="364" y="293" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
-<rect x="382" y="309" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
-<path transform="translate(388 315) scale(0.917)" d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 17.5h7m-3.5-3.5v7" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
-<text x="427" y="334" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">零售工具注册表</text>
-<text x="382" y="368" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">目录查询、指标查询与拆解</text>
-<text x="382" y="392" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">报告生成和澄清共 5 个工具</text>
+<rect x="28.0" y="228.0" width="270" height="78" rx="12" fill="white" stroke="#C8D7E6" stroke-width="1.5"/>
+<text x="163" y="263" text-anchor="middle" fill="#152B45" font-size="20" font-weight="700" letter-spacing="0">请求上下文</text>
+<text x="163" y="288" text-anchor="middle" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">问题、上一份计划、待澄清项</text>
+</g>
+<path d="M362 267H300" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<g>
+<rect x="28.0" y="369.0" width="270" height="78" rx="12" fill="#E5F6F2" stroke="#97CFBF" stroke-width="1.5"/>
+<text x="163" y="404" text-anchor="middle" fill="#0B3942" font-size="20" font-weight="700" letter-spacing="0">State · 单次运行</text>
+<text x="163" y="429" text-anchor="middle" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">历史、轨迹、证据与用量</text>
 </g>
 <g>
-<rect x="704" y="293" width="272" height="118" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
-<rect x="722" y="309" width="34" height="34" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
-<path transform="translate(728 315) scale(0.917)" d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0 M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" fill="none" stroke="#087669" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
-<text x="767" y="334" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">查询工作流</text>
-<text x="722" y="368" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">指标目录 → 参数化 SQL</text>
-<text x="722" y="392" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">SQLite 只读事务</text>
+<rect x="362.0" y="369.0" width="276" height="78" rx="12" fill="#087669" stroke="#087669" stroke-width="1.5"/>
+<text x="500" y="404" text-anchor="middle" fill="white" font-size="20" font-weight="700" letter-spacing="0">Harness · Registry</text>
+<text x="500" y="429" text-anchor="middle" fill="white" font-size="17" font-weight="500" letter-spacing="0">预算、权限、参数校验和去重</text>
 </g>
-<path d="M363 352H299" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
-<text x="330" y="337" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">终止</text>
-<path d="M637 337h64" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
-<path d="M703 373H639" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
-<text x="670" y="323" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">查询</text>
-<text x="670" y="397" text-anchor="middle" fill="#425975" font-size="15" font-weight="600" letter-spacing="0">证据</text>
-<path d="M407 292V219" fill="none" stroke="#087669" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#sub)"/>
-<text x="333" y="258" text-anchor="middle" fill="#087669" font-size="15" font-weight="600" letter-spacing="0">观察或可修正错误</text>
+<g>
+<rect x="701.0" y="369.0" width="272" height="78" rx="12" fill="white" stroke="#C8D7E6" stroke-width="1.5"/>
+<text x="837" y="404" text-anchor="middle" fill="#152B45" font-size="20" font-weight="700" letter-spacing="0">决策器 · 二选一</text>
+<text x="837" y="429" text-anchor="middle" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">离线规则或 OpenAI 适配器</text>
+</g>
+<g>
+<rect x="701.0" y="306.5" width="272" height="39" rx="12" fill="#E5F6F2" stroke="#97CFBF" stroke-width="1.5"/>
+<text x="837" y="333" text-anchor="middle" fill="#0B3942" font-size="20" font-weight="700" letter-spacing="0">外部 Responses API</text>
+</g>
+<path d="M837 369V347" fill="none" stroke="#087669" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#sub)"/>
+<text x="896" y="363" text-anchor="middle" fill="#087669" font-size="16" font-weight="600" letter-spacing="0">可选</text>
+<path d="M163 306V367" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="205" y="342" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">初始化</text>
+<path d="M500 306V367" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="539" y="342" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">运行</text>
+<path d="M362 408H300" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="330" y="398" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">维护</text>
+<path d="M638 394H699" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="669" y="384" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">观察</text>
+<path d="M701 429H640" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="669" y="419" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">动作</text>
+<g>
+<rect x="28.0" y="512.0" width="270" height="78" rx="12" fill="#E5F6EF" stroke="#98CDBA" stroke-width="1.5"/>
+<text x="163" y="547" text-anchor="middle" fill="#0F674C" font-size="20" font-weight="700" letter-spacing="0">终止工具</text>
+<text x="163" y="572" text-anchor="middle" fill="#165740" font-size="17" font-weight="500" letter-spacing="0">finish 报告 · clarify 澄清</text>
+</g>
+<g>
+<rect x="362.0" y="512.0" width="276" height="78" rx="12" fill="white" stroke="#C8D7E6" stroke-width="1.5"/>
+<text x="500" y="547" text-anchor="middle" fill="#152B45" font-size="20" font-weight="700" letter-spacing="0">零售工具与工作流</text>
+<text x="500" y="572" text-anchor="middle" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">目录、指标查询、贡献拆解</text>
+</g>
+<g>
+<rect x="701.0" y="512.0" width="272" height="78" rx="12" fill="white" stroke="#C8D7E6" stroke-width="1.5"/>
+<text x="837" y="547" text-anchor="middle" fill="#152B45" font-size="20" font-weight="700" letter-spacing="0">语义层与数据访问</text>
+<text x="837" y="572" text-anchor="middle" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">Plan、SQL 编译器、Warehouse</text>
+</g>
+<path d="M500 447V510" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="552" y="484" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">分派调用</text>
+<path d="M362 551H300" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="330" y="541" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">终止</text>
+<path d="M638 551H699" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<text x="669" y="541" text-anchor="middle" fill="#425975" font-size="16" font-weight="600" letter-spacing="0">查数</text>
+<path d="M417 512V449" fill="none" stroke="#087669" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#sub)"/>
+<text x="356" y="483" text-anchor="middle" fill="#087669" font-size="16" font-weight="600" letter-spacing="0">工具反馈</text>
+<rect x="26" y="610" width="948" height="42" rx="9" fill="#E5F6F2" stroke="none" stroke-width="1.5"/>
+<text x="500" y="637" text-anchor="middle" fill="#0B3942" font-size="17" font-weight="600" letter-spacing="0">SQLite   /   默认首次启动生成合成订单。查询时绑定租户，单个工作流共享一次只读事务。</text>
+<path d="M837 590V608" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
 </svg>

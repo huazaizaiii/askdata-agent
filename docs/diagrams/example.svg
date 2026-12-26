@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 349" width="1000" height="349" role="img" aria-labelledby="name desc" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<title id="name">ASKDATA · 执行流程  /  分析近 7 天华东销售额变化原因</title><desc id="desc">固定快照上的离线样例。汇总收入，按渠道拆解变化，追查小程序订单量，然后引用三条证据生成报告。持平时可提前结束。</desc>
+<defs>
+<marker id="std" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#57718E"/></marker>
+<marker id="sub" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#087669"/></marker>
+<marker id="warn" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" fill="#A14612"/></marker>
+</defs>
+<rect x="1" y="1" width="998" height="347" rx="18" fill="#F6F9FD" stroke="#D3DFEC" stroke-width="1.5"/>
+<path d="M0 18Q0 0 18 0H982Q1000 0 1000 18V72H0Z" fill="#0B3942"/>
+<path d="M610 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.08"/>
+<path d="M623 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.10"/>
+<path d="M636 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.12"/>
+<path d="M649 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.15"/>
+<path d="M662 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.17"/>
+<path d="M675 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.19"/>
+<path d="M688 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.21"/>
+<path d="M701 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.23"/>
+<path d="M714 72l45-72" stroke="#CBFAE7" stroke-width="2" opacity="0.26"/>
+<rect x="24" y="15" width="42" height="42" rx="11" fill="#CBFAE7" stroke="none" stroke-width="1.5"/>
+<path transform="translate(32 23) scale(1.083)" d="M3 3v18h18M7 16v-3m5 3V9m5 7V5" fill="none" stroke="#0B3942" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="82" y="45" text-anchor="start" fill="#FFFFFF" font-size="25" font-weight="700" letter-spacing="0">执行流程  /  分析近 7 天华东销售额变化原因</text>
+<text x="972" y="43" text-anchor="end" fill="#CBFAE7" font-size="16" font-weight="700" letter-spacing="1.4">ASKDATA   /   03</text>
+<text x="25" y="109" text-anchor="start" fill="#425975" font-size="17" font-weight="600" letter-spacing="0">离线策略  ·  合成订单  ·  2026-12-17 至 12-23</text>
+<text x="974" y="109" text-anchor="end" fill="#087669" font-size="17" font-weight="600" letter-spacing="0">E1 至 E3 为本次报告的证据编号</text>
+<rect x="24" y="131" width="212" height="116" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
+<text x="40" y="158" text-anchor="start" fill="#087669" font-size="16" font-weight="700" letter-spacing="0">01   query_metric</text>
+<text x="40" y="191" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">汇总销售额</text>
+<text x="40" y="222" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">E1   环比 +4.13%</text>
+<rect x="271" y="131" width="212" height="116" rx="14" fill="#E5F6F2" stroke="#97CFBF" stroke-width="1.5"/>
+<text x="287" y="158" text-anchor="start" fill="#087669" font-size="16" font-weight="700" letter-spacing="0">02   contribution</text>
+<text x="287" y="191" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">按渠道拆解</text>
+<text x="287" y="222" text-anchor="start" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">E2   小程序贡献最大</text>
+<path d="M237 189h31" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<rect x="517" y="131" width="212" height="116" rx="14" fill="#E5F6F2" stroke="#97CFBF" stroke-width="1.5"/>
+<text x="533" y="158" text-anchor="start" fill="#087669" font-size="16" font-weight="700" letter-spacing="0">03   query_metric</text>
+<text x="533" y="191" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">追查小程序订单</text>
+<text x="533" y="222" text-anchor="start" fill="#0B3942" font-size="17" font-weight="500" letter-spacing="0">E3   36 单 → 62 单</text>
+<path d="M483 189h31" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<rect x="764" y="131" width="212" height="116" rx="14" fill="white" stroke="#C7D6E6" stroke-width="1.5"/>
+<text x="780" y="158" text-anchor="start" fill="#087669" font-size="16" font-weight="700" letter-spacing="0">04   finish</text>
+<text x="780" y="191" text-anchor="start" fill="#152B45" font-size="21" font-weight="700" letter-spacing="0">核对报告引用</text>
+<text x="780" y="222" text-anchor="start" fill="#425975" font-size="17" font-weight="500" letter-spacing="0">引用 E1、E2 和 E3</text>
+<path d="M730 189h31" fill="none" stroke="#57718E" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#std)"/>
+<rect x="24" y="273" width="952" height="51" rx="10" fill="#FFF1E4" stroke="none" stroke-width="1.5"/>
+<path transform="translate(40 287) scale(0.917)" d="M3 5h3v4H3z M3 15h3v4H3z M17 10h4v4h-4z M6 7h4v10H6m4-5h7" fill="none" stroke="#A14612" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>
+<text x="73" y="305" text-anchor="start" fill="#A14612" font-size="17" font-weight="700" letter-spacing="0">提前结束</text>
+<text x="195" y="305" text-anchor="start" fill="#152B45" font-size="17" font-weight="500" letter-spacing="0">如果两期销售额持平，离线策略直接使用 E1 生成报告，跳过拆解与下钻。</text>
+</svg>
