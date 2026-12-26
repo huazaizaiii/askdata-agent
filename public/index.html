@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AskData · 智能问数</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#2454db" />
+            <path d="M7 22L14 10H18L25 22H20L16 15L12 22Z" fill="white" />
+            <circle cx="16" cy="22" r="2" fill="#98f5cc" /></svg
+          >AskData <span>智能问数</span>
+        </div>
+        <div class="tools">
+          <span id="mode"></span><button id="catalog">指标目录</button
+          ><button id="history">查询记录</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div class="eyebrow"><i></i>零售经营分析<span> / </span>演示数据</div>
+        <h1>你想了解哪些业务数据？</h1>
+        <p id="coverage"></p>
+      </section>
+      <form>
+        <textarea
+          maxlength="300"
+          required
+          rows="2"
+          aria-label="输入数据问题"
+          placeholder="试试「近 30 天各渠道销售额排名」"
+        ></textarea>
+        <div class="actions">
+          <button id="reset" type="button" hidden>清除上下文</button
+          ><span id="hint">Enter 发送</span
+          ><button class="primary" id="submit" disabled>
+            查询
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 10H17M11 4L17 10L11 16" />
+            </svg>
+          </button>
+        </div>
+      </form>
+      <div class="examples" aria-label="示例问题"></div>
+      <div id="status" role="status"></div>
+      <article hidden>
+        <div class="result-title">
+          <h2></h2>
+          <button id="download">导出 CSV ↓</button>
+        </div>
+        <div class="meta" id="scope"></div>
+        <div class="insight">
+          <strong id="value"></strong><span id="change"></span>
+          <p id="answer"></p>
+        </div>
+        <div class="bar">
+          <nav>
+            <button data-view="chart">图表</button><button data-view="table">数据</button
+            ><button data-view="evidence">证据</button><button data-view="sql">SQL</button
+            ><button data-view="trace">执行过程</button>
+          </nav>
+          <span class="meta" id="count"></span>
+        </div>
+        <div id="panel"></div>
+        <div class="foot" id="definition"></div>
+      </article>
+    </main>
+    <dialog>
+      <div class="result-title">
+        <h2></h2>
+        <button aria-label="关闭" id="close">×</button>
+      </div>
+      <div id="list"></div>
+    </dialog>
+  </body>
+</html>

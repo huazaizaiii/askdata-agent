@@ -1,0 +1,13 @@
+services:
+  askdata:
+    build: .
+    ports:
+      - "127.0.0.1:47321:47321"
+    volumes:
+      - demo:/app/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  demo:
